@@ -16,6 +16,15 @@ def fixture(good=False):
 
 
 class AuditTests(unittest.TestCase):
+    def test_pytest_pass_and_skip_keep_distinct_outcomes(self):
+        fixture = Path(__file__).parent / "fixtures" / "pytest_pass_skip.xml"
+        outcomes = parse(fixture.read_bytes())
+        self.assertEqual(outcomes, {
+            ("synthetic", "test_pass"): "pass",
+            ("synthetic", "test_skip"): "skipped",
+        })
+
+
     def test_bad_node_fix(self):
         self.assertEqual(fixture()["status"], "BLOCK")
 

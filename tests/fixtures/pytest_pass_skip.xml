@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="1" tests="2">
+    <testcase classname="synthetic" name="test_pass" />
+    <testcase classname="synthetic" name="test_skip">
+      <skipped type="pytest.skip" message="Synthetic optional service disabled">Synthetic optional service disabled</skipped>
+    </testcase>
+  </testsuite>
+</testsuites>

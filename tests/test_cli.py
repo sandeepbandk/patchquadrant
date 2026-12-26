@@ -41,3 +41,8 @@ class CommandTests(unittest.TestCase):
 
     def test_missing_report(self):
         self.assertEqual(self.invoke(2)["status"], "ERROR")
+
+    def test_missing_baseline_file(self):
+        report = self.invoke(2, "--baseline", "missing.xml")
+        self.assertEqual(report["status"], "ERROR")
+        self.assertTrue(report["reason"])
